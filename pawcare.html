@@ -1,0 +1,896 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>PawCare</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* ---------- Basics ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background: #f3f7f5;
+  color: #14312c;
+}
+
+h1, h2, h3 {
+  font-family: "Bricolage Grotesque", Arial, sans-serif;
+  margin: 0;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 34px;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+section {
+  padding: 56px 0;
+}
+
+.white {
+  background: #ffffff;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.section-text {
+  color: #4b6661;
+  margin: 8px 0 24px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: #0e6b63;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #0a524c;
+}
+
+.btn-sun {
+  background: #f7b801;
+  color: #2a2100;
+}
+
+.btn-sun:hover {
+  background: #ffc933;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: #0e3b36;
+  color: #eaf6f2;
+  padding-bottom: 64px;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px 0 48px;
+}
+
+.logo {
+  font-family: "Bricolage Grotesque", Arial, sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.logo::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background: #f7b801;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.nav-links a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #a9cfc6;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: 56px;
+  font-weight: 800;
+}
+
+.hero h1 span {
+  color: #f7b801;
+}
+
+.lead {
+  color: #a9cfc6;
+  font-size: 18px;
+  margin: 18px 0 26px;
+  max-width: 480px;
+}
+
+/* Round pet pictures in the hero */
+.hero-art {
+  position: relative;
+  height: 300px;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #0e3b36;
+}
+
+.bubble svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bubble1 { width: 190px; height: 190px; left: 5%;  top: 5%;    background: #cfe8e1; }
+.bubble2 { width: 160px; height: 160px; right: 3%; top: 0;     background: #f4ddb8; }
+.bubble3 { width: 150px; height: 150px; right: 22%; bottom: 0; background: #e3d8f0; }
+
+/* ---------- Filters ---------- */
+.filters {
+  background: #ffffff;
+  border: 1px solid #d3e0db;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 6px 20px rgba(20, 49, 44, 0.08);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  background: transparent;
+  border: 2px solid #d3e0db;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: #0e6b63;
+  border-color: #0e6b63;
+  color: #ffffff;
+}
+
+.filter-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+  border: 2px solid #d3e0db;
+  border-radius: 10px;
+  background: #f3f7f5;
+  color: #14312c;
+}
+
+#search {
+  flex: 1;
+  min-width: 200px;
+}
+
+.count {
+  color: #4b6661;
+  margin: 20px 0 14px;
+}
+
+/* ---------- Pet cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #d3e0db;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(20, 49, 44, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-pic {
+  position: relative;
+  padding: 24px 24px 0;
+  text-align: center;
+}
+
+.card-pic svg {
+  width: 80%;
+  display: block;
+  margin: 0 auto;
+}
+
+.tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #f7b801;
+  color: #2a2100;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.card-body {
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card h3 {
+  font-size: 22px;
+}
+
+.breed {
+  color: #4b6661;
+  font-size: 15px;
+  margin: 0;
+}
+
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.traits li {
+  font-size: 13px;
+  background: #f3f7f5;
+  border: 1px solid #d3e0db;
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.fee {
+  font-weight: 700;
+}
+
+.card .btn {
+  padding: 8px 16px;
+  font-size: 15px;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 16px;
+  border: 2px dashed #d3e0db;
+  border-radius: 16px;
+  color: #4b6661;
+}
+
+/* ---------- How it works ---------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.step {
+  background: #f3f7f5;
+  border: 1px solid #d3e0db;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.step span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #0e6b63;
+  color: #ffffff;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.step h3 {
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+
+.step p {
+  margin: 0;
+  color: #4b6661;
+  font-size: 15px;
+}
+
+/* ---------- Care tips ---------- */
+.tips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.tip {
+  background: #0e3b36;
+  color: #eaf6f2;
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.tip h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.tip ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #a9cfc6;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background: #0e3b36;
+  color: #eaf6f2;
+  padding: 36px 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+}
+
+footer h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+footer p {
+  margin: 0;
+  color: #a9cfc6;
+}
+
+/* ---------- Popup (modal) ---------- */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(5, 15, 13, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+.modal-box {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 620px;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #f3f7f5;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.modal-top {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 20px;
+  padding: 24px;
+  align-items: center;
+}
+
+.modal-pic {
+  border-radius: 16px;
+  padding-top: 16px;
+}
+
+.modal-pic svg {
+  width: 100%;
+  display: block;
+}
+
+.modal-top h2 {
+  font-size: 32px;
+}
+
+.details {
+  margin: 10px 0;
+  font-size: 15px;
+}
+
+.story {
+  padding: 0 24px 16px;
+  color: #4b6661;
+  margin: 0;
+}
+
+#applyForm {
+  padding: 20px 24px 26px;
+  border-top: 1px solid #d3e0db;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#applyForm h3 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+#applyForm label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #4b6661;
+  margin-top: 8px;
+}
+
+#applyForm .btn {
+  margin-top: 14px;
+}
+
+.thanks {
+  padding: 40px 24px;
+}
+
+.thanks p {
+  color: #4b6661;
+  margin: 10px 0 20px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  h2 { font-size: 28px; }
+  .hero h1 { font-size: 38px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-art { height: 230px; }
+  .bubble1 { width: 140px; height: 140px; }
+  .bubble2 { width: 120px; height: 120px; }
+  .bubble3 { width: 110px; height: 110px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .tips { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .nav-links a { margin: 0 16px 0 0; }
+}
+
+@media (max-width: 520px) {
+  .steps { grid-template-columns: 1fr; }
+  .modal-top { grid-template-columns: 1fr; }
+  .modal-pic { max-width: 200px; }
+}
+
+</style>
+<!-- HERO + NAVIGATION -->
+  <header class="hero" id="top">
+    <div class="container">
+      <nav class="nav">
+        <a class="logo" href="#top">PawCare</a>
+        <div class="nav-links">
+          <a href="#pets">Find a pet</a>
+          <a href="#how">How it works</a>
+          <a href="#care">Care tips</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <h1>Find the one who has been <span>waiting for you.</span></h1>
+          <p class="lead">PawCare connects families with vaccinated, health-checked dogs, cats and rabbits. Browse the pets, meet them and send an application in a few minutes.</p>
+          <a class="btn btn-sun" href="#pets">Meet the pets</a>
+        </div>
+        <div class="hero-art" id="heroArt"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- PET LIST -->
+    <section id="pets">
+      <div class="container">
+        <h2>Pets looking for a home</h2>
+        <p class="section-text">Choose a type, search by name or trait, and open a profile to apply.</p>
+
+        <div class="filters">
+          <div class="chips">
+            <button class="chip active" data-type="all">All pets</button>
+            <button class="chip" data-type="dog">Dogs</button>
+            <button class="chip" data-type="cat">Cats</button>
+            <button class="chip" data-type="rabbit">Rabbits</button>
+          </div>
+          <div class="filter-row">
+            <input type="text" id="search" placeholder="Search name, breed or trait">
+            <select id="ageFilter">
+              <option value="all">Any age</option>
+              <option value="young">Under 1 year</option>
+              <option value="adult">1 to 7 years</option>
+              <option value="senior">8 years and over</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="count" id="count"></p>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="white">
+      <div class="container">
+        <h2>How adoption works</h2>
+        <div class="steps">
+          <div class="step"><span>1</span><h3>Pick a pet</h3><p>Browse the profiles and read each pet's story.</p></div>
+          <div class="step"><span>2</span><h3>Apply online</h3><p>Tell us about your home and family. It takes five minutes.</p></div>
+          <div class="step"><span>3</span><h3>Meet at the shelter</h3><p>Visit with your family and see how you get along.</p></div>
+          <div class="step"><span>4</span><h3>Take them home</h3><p>Sign the agreement and collect the health card.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARE TIPS -->
+    <section id="care">
+      <div class="container">
+        <h2>Care tips for new owners</h2>
+        <div class="tips">
+          <div class="tip">
+            <h3>The first week</h3>
+            <ul>
+              <li>Give your pet a quiet corner and fresh water.</li>
+              <li>Keep the same food at first, then change slowly.</li>
+              <li>Let them explore at their own pace.</li>
+            </ul>
+          </div>
+          <div class="tip">
+            <h3>Food and vet visits</h3>
+            <ul>
+              <li>Book a check-up within 10 days.</li>
+              <li>Note vaccine dates on your phone.</li>
+              <li>Avoid chocolate, grapes and onions.</li>
+            </ul>
+          </div>
+          <div class="tip">
+            <h3>Other pets at home</h3>
+            <ul>
+              <li>Introduce them one at a time.</li>
+              <li>Use separate food bowls.</li>
+              <li>Give rabbits and cats a safe room.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h3>PawCare Adoption Centre</h3>
+        <p>A sample shelter website. Pets, fees and the address are examples.</p>
+      </div>
+      <div>
+        <h3>Visit us</h3>
+        <p>12 Green Park Road<br>Tuesday to Sunday, 10:00 to 17:00</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PET DETAILS + APPLICATION POPUP -->
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <button class="close" id="closeBtn" aria-label="Close">&times;</button>
+
+      <div id="modalPet"></div>
+
+      <form id="applyForm">
+        <h3 id="applyTitle"></h3>
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" required>
+
+        <label for="home">Your home</label>
+        <select id="home" required>
+          <option value="">Choose one</option>
+          <option>Own house with a yard</option>
+          <option>Own apartment</option>
+          <option>Rented house or apartment</option>
+        </select>
+
+        <label for="note">Why do you want to adopt? (optional)</label>
+        <textarea id="note" rows="3"></textarea>
+
+        <button type="submit" class="btn">Submit application</button>
+      </form>
+
+      <div class="thanks hidden" id="thanks">
+        <h3 id="thanksTitle"></h3>
+        <p>Your application is ready. This is a demo site, so nothing was sent or saved.</p>
+        <button class="btn" id="doneBtn">Back to pets</button>
+      </div>
+    </div>
+  </div>
+<script>
+// ---------- 1. Pet data ----------
+// Each pet is an object. To add a new pet, copy one and change the values.
+// age is in years (0.5 means six months).
+const pets = [
+  { name: "Bruno",   type: "dog",    breed: "Labrador Retriever", gender: "Male",   age: 2,    ageText: "2 years",   fee: 2500, color: "#d9a441", dark: "#b9822a", bg: "#cfe8e1", traits: ["Playful", "Good with kids", "House-trained"], story: "Bruno was found near a bus stand and settled in within a day. He loves fetch and walks well on a lead." },
+  { name: "Mithai",  type: "dog",    breed: "Indian Pariah puppy", gender: "Female", age: 0.4,  ageText: "5 months",  fee: 1000, color: "#c98b5a", dark: "#8b5a34", bg: "#f4ddb8", traits: ["Curious", "Vaccinated", "Energetic"], story: "Mithai follows the volunteers everywhere. She is smart and is already learning to sit." },
+  { name: "Luna",    type: "cat",    breed: "Persian",            gender: "Female", age: 3,    ageText: "3 years",   fee: 3000, color: "#eeebe6", dark: "#d6cfc6", bg: "#e3d8f0", eye: "#2d6a8f", traits: ["Calm", "Indoor cat", "Needs brushing"], story: "Luna prefers a quiet home, a sunny window and a daily brush." },
+  { name: "Simba",   type: "cat",    breed: "Orange Tabby",       gender: "Male",   age: 0.7,  ageText: "8 months",  fee: 800,  color: "#e8923b", dark: "#c46f1d", bg: "#cfe8e1", traits: ["Cuddly", "Litter-trained", "Active"], story: "Simba climbs everything and then falls asleep on your lap." },
+  { name: "Coco",    type: "dog",    breed: "Beagle",             gender: "Female", age: 4,    ageText: "4 years",   fee: 3500, color: "#b7733d", dark: "#f1e6d6", bg: "#e3d8f0", traits: ["Friendly", "Good with dogs", "Loves walks"], story: "Coco follows her nose and her heart. She does best with a family that enjoys long walks." },
+  { name: "Snowy",   type: "rabbit", breed: "Dutch Rabbit",       gender: "Female", age: 1,    ageText: "1 year",    fee: 600,  color: "#f5f5f2", dark: "#7a7a78", bg: "#f4ddb8", eye: "#7a2230", traits: ["Gentle", "Litter-trained", "Loves greens"], story: "Snowy hops to the front of her pen when someone arrives." },
+  { name: "Raja",    type: "dog",    breed: "Indian Spitz",       gender: "Male",   age: 6,    ageText: "6 years",   fee: 1500, color: "#f6f2ec", dark: "#e2d9cb", bg: "#cfe8e1", traits: ["Alert", "Apartment friendly", "Good with kids"], story: "Raja has a big bark for visitors and a soft spot for children." },
+  { name: "Mishti",  type: "cat",    breed: "Domestic Shorthair", gender: "Female", age: 0.3,  ageText: "4 months",  fee: 500,  color: "#8e8e99", dark: "#5e5e69", bg: "#f4ddb8", eye: "#f0d062", traits: ["Kitten", "Playful", "Vaccinated"], story: "Mishti is shy at first, but purrs at the sound of footsteps." },
+  { name: "Kuttan",  type: "dog",    breed: "Pariah mix",         gender: "Male",   age: 9,    ageText: "9 years",   fee: 0,    color: "#a07850", dark: "#6e4e2e", bg: "#e3d8f0", traits: ["Senior", "Mellow", "Fee waived"], story: "Kuttan is happiest with a soft bed and short walks. His fee is waived because senior dogs wait the longest." },
+  { name: "Pepper",  type: "cat",    breed: "Black Cat",          gender: "Male",   age: 2,    ageText: "2 years",   fee: 700,  color: "#2f2f38", dark: "#1b1b22", bg: "#cfe8e1", eye: "#f5d76e", traits: ["Independent", "Quiet", "Likes routine"], story: "Pepper watches the world from the highest shelf and cuddles when he feels like it." },
+  { name: "Biscuit", type: "rabbit", breed: "Mixed Rabbit",       gender: "Male",   age: 2,    ageText: "2 years",   fee: 500,  color: "#c9a27a", dark: "#a57e55", bg: "#f4ddb8", traits: ["Calm", "Handled daily", "Pairs well"], story: "Biscuit sits quietly while being stroked and is happiest with a rabbit friend." },
+  { name: "Rocky",   type: "dog",    breed: "German Shepherd mix", gender: "Male",  age: 3,    ageText: "3 years",   fee: 2000, color: "#8a6a45", dark: "#2b2118", bg: "#cfe8e1", traits: ["Loyal", "Knows basics", "Needs exercise"], story: "Rocky knows sit, stay and heel. He needs an owner who can give him lots of exercise." }
+];
+
+// ---------- 2. Draw a simple pet face (SVG) ----------
+function drawPet(pet) {
+  const eye = pet.eye || "#1d1d1d";
+  let ears = "";
+  let nose = '<ellipse cx="100" cy="101" rx="8" ry="5.5" fill="#2b2020"/>';
+
+  if (pet.type === "dog") {
+    ears = '<ellipse cx="52" cy="82" rx="17" ry="30" fill="' + pet.dark + '"/>' +
+           '<ellipse cx="148" cy="82" rx="17" ry="30" fill="' + pet.dark + '"/>';
+  } else if (pet.type === "cat") {
+    ears = '<polygon points="52,64 60,14 98,46" fill="' + pet.color + '"/>' +
+           '<polygon points="148,64 140,14 102,46" fill="' + pet.color + '"/>';
+    nose = '<polygon points="94,98 106,98 100,106" fill="#e58c8c"/>';
+  } else {
+    ears = '<ellipse cx="78" cy="40" rx="14" ry="40" fill="' + pet.color + '" stroke="rgba(0,0,0,0.15)"/>' +
+           '<ellipse cx="122" cy="40" rx="14" ry="40" fill="' + pet.color + '" stroke="rgba(0,0,0,0.15)"/>';
+    nose = '<ellipse cx="100" cy="101" rx="5" ry="4" fill="#e58c8c"/>';
+  }
+
+  return '<svg viewBox="0 0 200 172">' +
+    '<ellipse cx="100" cy="150" rx="52" ry="20" fill="' + pet.color + '" stroke="rgba(0,0,0,0.12)"/>' +
+    ears +
+    '<ellipse cx="100" cy="94" rx="56" ry="50" fill="' + pet.color + '" stroke="rgba(0,0,0,0.14)"/>' +
+    '<ellipse cx="100" cy="110" rx="25" ry="17" fill="#ffffff" opacity="0.5"/>' +
+    '<circle cx="80" cy="86" r="6.5" fill="' + eye + '"/>' +
+    '<circle cx="120" cy="86" r="6.5" fill="' + eye + '"/>' +
+    '<circle cx="82" cy="84" r="2" fill="#ffffff"/>' +
+    '<circle cx="122" cy="84" r="2" fill="#ffffff"/>' +
+    nose +
+    '<path d="M100 106 v5 M100 111 q-8 8 -15 2 M100 111 q8 8 15 2" stroke="#2b2020" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+    '</svg>';
+}
+
+// ---------- 3. Show the pets on the page ----------
+let currentType = "all";
+let selectedPet = null;
+
+function formatFee(fee) {
+  if (fee === 0) {
+    return "Free";
+  }
+  return "₹" + fee.toLocaleString("en-IN");
+}
+
+function showPets() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const ageFilter = document.getElementById("ageFilter").value;
+  let html = "";
+  let count = 0;
+
+  for (let i = 0; i < pets.length; i++) {
+    const pet = pets[i];
+
+    // Skip pets that do not match the filters
+    if (currentType !== "all" && pet.type !== currentType) continue;
+    if (ageFilter === "young" && pet.age >= 1) continue;
+    if (ageFilter === "adult" && (pet.age < 1 || pet.age >= 8)) continue;
+    if (ageFilter === "senior" && pet.age < 8) continue;
+
+    const text = (pet.name + " " + pet.breed + " " + pet.traits.join(" ")).toLowerCase();
+    if (text.indexOf(search) === -1) continue;
+
+    // Build one card
+    let traitsHtml = "";
+    for (let t = 0; t < pet.traits.length; t++) {
+      traitsHtml += "<li>" + pet.traits[t] + "</li>";
+    }
+
+    html +=
+      '<div class="card">' +
+        '<div class="card-pic" style="background:' + pet.bg + '">' +
+          drawPet(pet) +
+          '<span class="tag">' + pet.ageText + '</span>' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<h3>' + pet.name + '</h3>' +
+          '<p class="breed">' + pet.breed + ' · ' + pet.gender + '</p>' +
+          '<ul class="traits">' + traitsHtml + '</ul>' +
+          '<div class="card-bottom">' +
+            '<span class="fee">' + formatFee(pet.fee) + '</span>' +
+            '<button class="btn" onclick="openModal(' + i + ')">Meet ' + pet.name + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    count++;
+  }
+
+  if (count === 0) {
+    html = '<div class="empty"><strong>No pets match your search.</strong><br>Try another type, age or word.</div>';
+  }
+
+  document.getElementById("grid").innerHTML = html;
+  document.getElementById("count").textContent = "Showing " + count + " of " + pets.length + " pets";
+}
+
+// ---------- 4. Filters ----------
+const chips = document.querySelectorAll(".chip");
+for (let i = 0; i < chips.length; i++) {
+  chips[i].addEventListener("click", function () {
+    for (let j = 0; j < chips.length; j++) {
+      chips[j].classList.remove("active");
+    }
+    this.classList.add("active");
+    currentType = this.dataset.type;
+    showPets();
+  });
+}
+
+document.getElementById("search").addEventListener("input", showPets);
+document.getElementById("ageFilter").addEventListener("change", showPets);
+
+// ---------- 5. Popup with details and the application form ----------
+function openModal(index) {
+  selectedPet = pets[index];
+
+  document.getElementById("modalPet").innerHTML =
+    '<div class="modal-top">' +
+      '<div class="modal-pic" style="background:' + selectedPet.bg + '">' + drawPet(selectedPet) + '</div>' +
+      '<div>' +
+        '<h2>' + selectedPet.name + '</h2>' +
+        '<p class="breed">' + selectedPet.breed + '</p>' +
+        '<p class="details"><strong>Age:</strong> ' + selectedPet.ageText +
+          '<br><strong>Gender:</strong> ' + selectedPet.gender +
+          '<br><strong>Adoption contribution:</strong> ' + formatFee(selectedPet.fee) + '</p>' +
+      '</div>' +
+    '</div>' +
+    '<p class="story">' + selectedPet.story + '</p>';
+
+  document.getElementById("applyTitle").textContent = "Apply to adopt " + selectedPet.name;
+  document.getElementById("applyForm").reset();
+  document.getElementById("applyForm").classList.remove("hidden");
+  document.getElementById("thanks").classList.add("hidden");
+  document.getElementById("modal").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.add("hidden");
+}
+
+document.getElementById("closeBtn").addEventListener("click", closeModal);
+document.getElementById("doneBtn").addEventListener("click", closeModal);
+
+// Close when clicking the dark background
+document.getElementById("modal").addEventListener("click", function (event) {
+  if (event.target === this) {
+    closeModal();
+  }
+});
+
+// Close with the Escape key
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    closeModal();
+  }
+});
+
+// When the form is submitted, show a thank-you message (nothing is sent anywhere)
+document.getElementById("applyForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+  const firstName = document.getElementById("fullName").value.trim().split(" ")[0];
+  document.getElementById("thanksTitle").textContent = "Thanks, " + firstName + "!";
+  document.getElementById("applyForm").classList.add("hidden");
+  document.getElementById("thanks").classList.remove("hidden");
+});
+
+// ---------- 6. Hero pictures and first load ----------
+document.getElementById("heroArt").innerHTML =
+  '<div class="bubble bubble1">' + drawPet(pets[0]) + '</div>' +
+  '<div class="bubble bubble2">' + drawPet(pets[2]) + '</div>' +
+  '<div class="bubble bubble3">' + drawPet(pets[5]) + '</div>';
+
+showPets();
+
+</script>
+
+</body></html>
